@@ -1,7 +1,10 @@
 return {
 	"ThePrimeagen/harpoon",
 	branch = "harpoon2",
-	dependencies = { "nvim-lua/plenary.nvim" },
+	dependencies = {
+		"nvim-lua/plenary.nvim",
+		"nvim-telescope/telescope.nvim",
+	},
 	keys = {
 		{
 			"<leader>a",
@@ -13,7 +16,23 @@ return {
 		{
 			"<leader>h",
 			function()
-				require("harpoon").ui:toggle_quick_menu(require("harpoon"):list())
+				local harpoon = require("harpoon")
+				local conf = require("telescope.config").values
+				local file_paths = {}
+				for _, item in ipairs(harpoon:list().items) do
+					table.insert(file_paths, item.value)
+				end
+
+				require("telescope.pickers")
+					.new({}, {
+						prompt_title = "Harpoon",
+						finder = require("telescope.finders").new_table({
+							results = file_paths,
+						}),
+						previewer = conf.file_previewer({}),
+						sorter = conf.generic_sorter({}),
+					})
+					:find()
 			end,
 			desc = "Harpoon: Toggle menu",
 		},

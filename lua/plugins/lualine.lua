@@ -75,7 +75,7 @@ return {
 				lualine_y = { "progress" },
 				lualine_z = { "location" },
 			},
-			extensions = { "neo-tree", "quickfix", "toggleterm", "trouble" },
+			extensions = { "neo-tree", "quickfix", "toggleterm", "trouble", "diffview" },
 		}
 	end,
 }

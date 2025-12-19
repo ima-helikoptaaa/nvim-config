@@ -15,6 +15,10 @@ return {
 		{ "\\", "<cmd>Neotree reveal<cr>", desc = "Reveal in Neo-tree" },
 	},
 	opts = {
+		source_selector = {
+			winbar = true,
+			statusline = false,
+		},
 		window = {
 			width = 35,
 			mappings = {
