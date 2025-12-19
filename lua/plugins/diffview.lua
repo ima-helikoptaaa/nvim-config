@@ -68,23 +68,15 @@ return {
 		keymaps = {
 			disable_defaults = false,
 			view = {
-				-- Default mappings are good, but you can customize here
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
 				{ "n", "<leader>e", "<cmd>DiffviewToggleFiles<cr>", { desc = "Toggle files panel" } },
 			},
 			file_panel = {
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
-				{ "n", "j", "<cmd>lua require('diffview').next_entry()<cr>", { desc = "Next entry" } },
-				{ "n", "k", "<cmd>lua require('diffview').prev_entry()<cr>", { desc = "Previous entry" } },
-				{ "n", "<cr>", "<cmd>lua require('diffview').select_entry()<cr>", { desc = "Open entry" } },
-				{ "n", "o", "<cmd>lua require('diffview').select_entry()<cr>", { desc = "Open entry" } },
-				{ "n", "R", "<cmd>lua require('diffview').refresh_files()<cr>", { desc = "Refresh files" } },
 				{ "n", "<leader>e", "<cmd>DiffviewToggleFiles<cr>", { desc = "Toggle files panel" } },
 			},
 			file_history_panel = {
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
-				{ "n", "o", "<cmd>lua require('diffview').select_entry()<cr>", { desc = "Open entry" } },
-				{ "n", "<cr>", "<cmd>lua require('diffview').select_entry()<cr>", { desc = "Open entry" } },
 			},
 		},
 		hooks = {
