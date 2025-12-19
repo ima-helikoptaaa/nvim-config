@@ -12,14 +12,13 @@ return {
 	{
 		"hrsh7th/nvim-cmp",
 		config = function()
-			-- Set up nvim-cmp.
 			local cmp = require("cmp")
 			require("luasnip.loaders.from_vscode").lazy_load()
 
 			cmp.setup({
 				snippet = {
 					expand = function(args)
-						require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+						require("luasnip").lsp_expand(args.body)
 					end,
 				},
 				window = {
@@ -31,8 +30,7 @@ return {
 					["<C-f>"] = cmp.mapping.scroll_docs(4),
 					["<C-Space>"] = cmp.mapping.complete(),
 					["<C-e>"] = cmp.mapping.abort(),
-					["<CR>"] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
-					-- Use Tab/Shift-Tab for navigating completions instead of Ctrl-n/p
+					["<CR>"] = cmp.mapping.confirm({ select = true }),
 					["<Tab>"] = cmp.mapping(function(fallback)
 						if cmp.visible() then
 							cmp.select_next_item()
@@ -46,13 +44,6 @@ return {
 						else
 							fallback()
 						end
-					end, { "i", "s" }),
-					-- Disable Ctrl-n/p to free them up for other uses
-					["<C-n>"] = cmp.mapping(function(fallback)
-						fallback()
-					end, { "i", "s" }),
-					["<C-p>"] = cmp.mapping(function(fallback)
-						fallback()
 					end, { "i", "s" }),
 				}),
 				sources = cmp.config.sources({

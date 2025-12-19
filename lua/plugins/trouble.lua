@@ -41,7 +41,7 @@ return {
 				else
 					local ok, err = pcall(vim.cmd.cprev)
 					if not ok then
-						vim.notify(err, vim.log.levels.ERROR)
+						vim.notify(tostring(err), vim.log.levels.ERROR)
 					end
 				end
 			end,
@@ -55,88 +55,12 @@ return {
 				else
 					local ok, err = pcall(vim.cmd.cnext)
 					if not ok then
-						vim.notify(err, vim.log.levels.ERROR)
+						vim.notify(tostring(err), vim.log.levels.ERROR)
 					end
 				end
 			end,
 			desc = "Next Trouble/Quickfix Item",
 		},
 	},
-	config = function()
-		require("trouble").setup({
-			modes = {
-				preview_float = {
-					mode = "diagnostics",
-					preview = {
-						type = "float",
-						relative = "editor",
-						border = "rounded",
-						title = "Preview",
-						title_pos = "center",
-						position = { 0, -2 },
-						size = { width = 0.3, height = 0.3 },
-						zindex = 200,
-					},
-				},
-			},
-			auto_close = false,
-			auto_open = false,
-			auto_preview = true,
-			auto_refresh = true,
-			focus = false,
-			follow = true,
-			indent_guides = true,
-			max_items = 200,
-			multiline = true,
-			pinned = false,
-			warn_no_results = true,
-			open_no_results = false,
-			win = {
-				type = "split",
-				position = "bottom",
-				size = 0.3,
-				border = "rounded",
-			},
-			icons = {
-				indent = {
-					top = "│ ",
-					middle = "├╴",
-					last = "└╴",
-					fold_open = " ",
-					fold_closed = " ",
-					ws = "  ",
-				},
-				folder_closed = " ",
-				folder_open = " ",
-				kinds = {
-					Array = " ",
-					Boolean = "󰨙 ",
-					Class = " ",
-					Constant = "󰏿 ",
-					Constructor = " ",
-					Enum = " ",
-					EnumMember = " ",
-					Event = " ",
-					Field = " ",
-					File = " ",
-					Function = "󰊕 ",
-					Interface = " ",
-					Key = " ",
-					Method = "󰊕 ",
-					Module = " ",
-					Namespace = "󰦮 ",
-					Null = " ",
-					Number = "󰎠 ",
-					Object = " ",
-					Operator = " ",
-					Package = " ",
-					Property = " ",
-					String = " ",
-					Struct = "󰆼 ",
-					TypeParameter = " ",
-					Variable = "󰀫 ",
-				},
-			},
-		})
-	end,
+	opts = {},
 }

@@ -1,10 +1,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
-	dependencies = {
-		"nvim-tree/nvim-web-devicons",
-	},
-	config = function()
-		-- Custom components
+	dependencies = { "nvim-tree/nvim-web-devicons" },
+	opts = function()
 		local function lsp_client()
 			local buf_clients = vim.lsp.get_clients({ bufnr = 0 })
 			if #buf_clients == 0 then
@@ -18,18 +15,12 @@ return {
 				end
 			end
 
-			if #buf_client_names > 0 then
-				return "[" .. table.concat(buf_client_names, ", ") .. "]"
-			end
-			return ""
+			return #buf_client_names > 0 and "[" .. table.concat(buf_client_names, ", ") .. "]" or ""
 		end
 
 		local function recording_status()
 			local reg = vim.fn.reg_recording()
-			if reg == "" then
-				return ""
-			end
-			return "recording @" .. reg
+			return reg ~= "" and "recording @" .. reg or ""
 		end
 
 		local function search_count()
@@ -43,21 +34,10 @@ return {
 			return string.format("[%d/%d]", result.current, result.total)
 		end
 
-		require("lualine").setup({
+		return {
 			options = {
 				theme = "catppuccin",
-				section_separators = { left = "", right = "" },
-				component_separators = { left = "", right = "" },
 				globalstatus = true,
-				disabled_filetypes = {
-					statusline = { "alpha", "dashboard" },
-					winbar = {},
-				},
-				refresh = {
-					statusline = 100,
-					tabline = 100,
-					winbar = 100,
-				},
 			},
 			sections = {
 				lualine_a = {
@@ -68,51 +48,15 @@ return {
 						end,
 					},
 				},
-				lualine_b = {
-					{
-						"branch",
-						icon = "",
-					},
-					{
-						"diff",
-						symbols = { added = " ", modified = " ", removed = " " },
-						colored = true,
-					},
-				},
+				lualine_b = { "branch", "diff" },
 				lualine_c = {
-					{
-						"diagnostics",
-						sources = { "nvim_lsp", "nvim_diagnostic" },
-						symbols = { error = " ", warn = " ", info = " ", hint = " " },
-						colored = true,
-						update_in_insert = false,
-					},
-					{
-						"filename",
-						path = 1, -- 0 = just filename, 1 = relative path, 2 = absolute path
-						symbols = {
-							modified = "[+]",
-							readonly = "[-]",
-							unnamed = "[No Name]",
-							newfile = "[New]",
-						},
-						color = { gui = "bold" },
-					},
-					{
-						recording_status,
-						color = { fg = "#ff9e64", gui = "bold" },
-					},
-					{
-						search_count,
-						color = { fg = "#7aa2f7" },
-					},
+					"diagnostics",
+					{ "filename", path = 1, color = { gui = "bold" } },
+					{ recording_status, color = { fg = "#ff9e64", gui = "bold" } },
+					{ search_count, color = { fg = "#7aa2f7" } },
 				},
 				lualine_x = {
-					{
-						lsp_client,
-						icon = "",
-						color = { fg = "#a9b1d6" },
-					},
+					{ lsp_client, icon = "", color = { fg = "#a9b1d6" } },
 					{
 						"encoding",
 						cond = function()
@@ -121,51 +65,17 @@ return {
 					},
 					{
 						"fileformat",
-						symbols = {
-							unix = "LF",
-							dos = "CRLF",
-							mac = "CR",
-						},
+						symbols = { unix = "LF", dos = "CRLF", mac = "CR" },
 						cond = function()
 							return vim.bo.fileformat ~= "unix"
 						end,
 					},
-					{
-						"filetype",
-						colored = true,
-						icon_only = false,
-					},
+					"filetype",
 				},
-				lualine_y = {
-					{
-						"progress",
-						separator = " ",
-						padding = { left = 1, right = 1 },
-					},
-				},
-				lualine_z = {
-					{
-						"location",
-						padding = { left = 1, right = 1 },
-					},
-				},
+				lualine_y = { "progress" },
+				lualine_z = { "location" },
 			},
-			inactive_sections = {
-				lualine_a = {},
-				lualine_b = {},
-				lualine_c = { "filename" },
-				lualine_x = { "location" },
-				lualine_y = {},
-				lualine_z = {},
-			},
-			tabline = {},
-			extensions = {
-				"neo-tree",
-				"quickfix",
-				"nvim-dap-ui",
-				"toggleterm",
-				"trouble",
-			},
-		})
+			extensions = { "neo-tree", "quickfix", "toggleterm", "trouble" },
+		}
 	end,
 }

@@ -1,52 +1,54 @@
 return {
 	{
 		"nvim-telescope/telescope.nvim",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+		},
 		cmd = "Telescope",
 		keys = {
-			{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
+			{ "<leader>ff", "<cmd>Telescope find_files follow=true no_ignore=true hidden=true<cr>", desc = "Find All Files" },
 			{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep" },
+			{ "<leader>fw", "<cmd>Telescope grep_string<cr>", desc = "Grep Word" },
 			{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
 			{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Tags" },
 			{ "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent Files" },
-			{ "<leader>fw", "<cmd>Telescope grep_string<cr>", desc = "Grep Word" },
 			{ "<leader>fc", "<cmd>Telescope commands<cr>", desc = "Commands" },
 			{ "<leader>fk", "<cmd>Telescope keymaps<cr>", desc = "Keymaps" },
-			-- Git commands
-			{ "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Git Status (Changed Files)" },
+			{ "<leader>fd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
+			{ "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Document Symbols" },
+			{ "<leader>fS", "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Workspace Symbols" },
+			{ "<leader>gs", "<cmd>Telescope git_status<cr>", desc = "Git Status" },
 			{ "<leader>gc", "<cmd>Telescope git_commits<cr>", desc = "Git Commits" },
 			{ "<leader>gb", "<cmd>Telescope git_branches<cr>", desc = "Git Branches" },
 			{ "<leader>gf", "<cmd>Telescope git_files<cr>", desc = "Git Files" },
+			{ "<leader>gh", "<cmd>Telescope git_bcommits<cr>", desc = "Git Buffer Commits" },
 		},
 		config = function()
-			require("telescope").setup({
+			local telescope = require("telescope")
+			local actions = require("telescope.actions")
+
+			telescope.setup({
 				defaults = {
-					prompt_prefix = " ",
+					prompt_prefix = "   ",
 					selection_caret = " ",
-					path_display = { "truncate" },
-					file_ignore_patterns = { "node_modules", ".git/" },
+					sorting_strategy = "ascending",
+					file_ignore_patterns = {
+						"node_modules",
+						".git/",
+						"%.lock",
+					},
 					layout_config = {
 						horizontal = {
+							prompt_position = "top",
 							preview_width = 0.55,
-							results_width = 0.8,
 						},
-						vertical = {
-							mirror = false,
-						},
-						width = 0.87,
-						height = 0.80,
-						preview_cutoff = 120,
 					},
 					mappings = {
 						i = {
-							["<C-j>"] = "move_selection_next",
-							["<C-k>"] = "move_selection_previous",
-							["<C-q>"] = "smart_send_to_qflist",
-							["<CR>"] = "select_default",
-						},
-						n = {
-							["q"] = "close",
-							["<C-q>"] = "smart_send_to_qflist",
+							["<C-j>"] = actions.move_selection_next,
+							["<C-k>"] = actions.move_selection_previous,
+							["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist,
 						},
 					},
 					vimgrep_arguments = {
@@ -58,6 +60,7 @@ return {
 						"--column",
 						"--smart-case",
 						"--hidden",
+						"--glob=!.git/",
 					},
 				},
 				pickers = {
@@ -65,28 +68,38 @@ return {
 						hidden = true,
 						find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
 					},
-					git_status = {
-						git_icons = {
-							added = " ",
-							changed = " ",
-							copied = " ",
-							deleted = " ",
-							renamed = "➡",
-							unmerged = " ",
-							untracked = " ",
+					live_grep = {
+						additional_args = function()
+							return { "--hidden" }
+						end,
+					},
+					grep_string = {
+						additional_args = function()
+							return { "--hidden" }
+						end,
+					},
+					buffers = {
+						initial_mode = "normal",
+						mappings = {
+							i = {
+								["<c-d>"] = actions.delete_buffer,
+							},
 						},
 					},
 				},
 			})
+
+			telescope.load_extension("fzf")
 		end,
 	},
 	{
 		"nvim-telescope/telescope-ui-select.nvim",
+		dependencies = { "nvim-telescope/telescope.nvim" },
 		config = function()
 			require("telescope").setup({
 				extensions = {
 					["ui-select"] = {
-						require("telescope.themes").get_dropdown({}),
+						require("telescope.themes").get_dropdown(),
 					},
 				},
 			})
