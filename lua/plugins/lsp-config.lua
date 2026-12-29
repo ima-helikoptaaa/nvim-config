@@ -1,6 +1,6 @@
 return {
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		cmd = "Mason",
 		config = function()
 			require("mason").setup()
@@ -8,20 +8,22 @@ return {
 	},
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		dependencies = { "williamboman/mason.nvim" },
+		dependencies = { "mason-org/mason.nvim" },
 		event = "BufReadPre",
 		config = function()
 			require("mason-tool-installer").setup({
 				ensure_installed = {
+					-- Mason package names (NOT lspconfig names; an unknown name aborts the whole install)
 					-- LSP servers
-				"lua_ls", "ts_ls", "gopls", "pyright",
-				"ruff", "marksman", "bashls", "jsonls", "yamlls",
-				-- Formatters
-				"stylua", "prettier", "isort", "black", "shfmt",
-				-- Linters
-				"eslint",
-				},
-				auto_update = true,
+					"lua-language-server", "typescript-language-server", "gopls", "pyright",
+					"ruff", "marksman", "bash-language-server", "json-lsp", "yaml-language-server",
+					"clangd",
+					-- Formatters
+					"stylua", "prettier", "shfmt", "goimports", "clang-format",
+					-- Linters / debuggers
+					"eslint_d", -- debugpy lives in the nvim python venv (see vim-options.lua)
+					},
+					auto_update = false, -- run :MasonToolsUpdate manually (auto-updating on every BufReadPre is slow)
 			})
 		end,
 	},
@@ -37,11 +39,8 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
-		dependencies = { "saghen/blink.cmp" },
-		event = "BufReadPre",
+				event = "BufReadPre",
 		config = function()
-			local capabilities = require("blink.cmp").get_lsp_capabilities()
-
 			vim.diagnostic.config({
 				virtual_text = { current_line = true, spacing = 4 },
 				severity_sort = true,
@@ -49,7 +48,6 @@ return {
 			})
 
 			vim.lsp.config.lua_ls = {
-				capabilities = capabilities,
 				settings = {
 					Lua = {
 						diagnostics = { globals = { "vim" } },
@@ -59,11 +57,9 @@ return {
 			}
 
 			vim.lsp.config.ts_ls = {
-				capabilities = capabilities,
 			}
 
 			vim.lsp.config.gopls = {
-				capabilities = capabilities,
 				settings = {
 					gopls = {
 						gofumpt = true,
@@ -78,7 +74,6 @@ return {
 			}
 
 			vim.lsp.config.pyright = {
-				capabilities = capabilities,
 				before_init = function(_, config)
 					local venv_path = vim.fn.getcwd() .. "/.venv"
 					local alt_venv_path = vim.fn.getcwd() .. "/venv"
@@ -108,19 +103,17 @@ return {
 			}
 
 		vim.lsp.config.ruff = {
-			capabilities = capabilities,
 		}
 
-			vim.lsp.config.marksman = { capabilities = capabilities }
-			vim.lsp.config.bashls = { capabilities = capabilities }
+			vim.lsp.config.marksman = {}
+			vim.lsp.config.bashls = {}
 
 			-- CUDA: point clangd at the CUDA toolkit. On macOS there is no
 			-- toolkit; use the headers in ~/.local/cuda-headers (synced from the box).
 			local cuda_path = vim.env.CUDA_PATH
-				or (vim.loop.os_uname().sysname == "Darwin" and vim.fn.expand("~/.local/cuda-headers"))
+				or (vim.uv.os_uname().sysname == "Darwin" and vim.fn.expand("~/.local/cuda-headers"))
 				or "/usr/local/cuda"
 			vim.lsp.config.clangd = {
-				capabilities = capabilities,
 				cmd = {
 					"clangd",
 					"--background-index",
@@ -129,26 +122,14 @@ return {
 					"--cuda-gpu-arch=sm_120",
 				},
 			}
-			vim.lsp.config.jsonls = { capabilities = capabilities }
-			vim.lsp.config.yamlls = { capabilities = capabilities }
+			vim.lsp.config.jsonls = {}
+			vim.lsp.config.yamlls = {}
 
 			vim.lsp.enable({
 				"lua_ls", "ts_ls", "gopls", "pyright",
 				"ruff", "marksman", "bashls", "jsonls", "yamlls",
 				"clangd",
 			})
-
-			vim.api.nvim_create_user_command("LspRestart", function(info)
-				local filter = info.args ~= "" and { name = info.args } or { bufnr = 0 }
-				for _, client in ipairs(vim.lsp.get_clients(filter)) do
-					client:stop()
-				end
-				vim.defer_fn(function() vim.cmd("edit") end, 200)
-			end, { nargs = "?", desc = "Restart LSP clients" })
-
-			vim.api.nvim_create_user_command("LspInfo", function()
-				vim.cmd("checkhealth vim.lsp")
-			end, { desc = "Show LSP info" })
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(event)
@@ -160,10 +141,8 @@ return {
 					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
 					vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
-					vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
-					vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
-					vim.keymap.set("n", "<leader>lR", "<cmd>LspRestart<cr>", { buffer = event.buf, desc = "Restart LSP" })
-					vim.keymap.set("n", "<leader>li", "<cmd>LspInfo<cr>", { buffer = event.buf, desc = "LSP Info" })
+					vim.keymap.set("n", "<leader>lR", "<cmd>lsp restart<cr>", { buffer = event.buf, desc = "Restart LSP" })
+					vim.keymap.set("n", "<leader>li", "<cmd>checkhealth vim.lsp<cr>", { buffer = event.buf, desc = "LSP Info" })
 					vim.keymap.set("n", "<leader>lh", function()
 						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 					end, { buffer = event.buf, desc = "Toggle Inlay Hints" })

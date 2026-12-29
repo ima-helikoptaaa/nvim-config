@@ -1,5 +1,12 @@
 vim.g.mapleader = " "
-vim.g.python3_host_prog = "/opt/homebrew/bin/python3.12"
+-- Dedicated venv for Neovim's Python host (pynvim, jupyter_client, debugpy).
+-- Create with: uv venv ~/.local/share/nvim/py && uv pip install --python ~/.local/share/nvim/py pynvim jupyter_client debugpy
+local nvim_py = vim.fn.stdpath("data") .. "/py/bin/python"
+vim.g.python3_host_prog = vim.fn.executable(nvim_py) == 1 and nvim_py or vim.fn.exepath("python3")
+
+-- Set WORK_MACHINE=1 in your shell on work laptops to disable personal/telemetry plugins
+-- (wakatime, neocursor, avante, the Hermes server registry).
+vim.g.work_machine = vim.env.WORK_MACHINE ~= nil and vim.env.WORK_MACHINE ~= "" and vim.env.WORK_MACHINE ~= "0"
 
 -- Indentation
 vim.opt.expandtab = true

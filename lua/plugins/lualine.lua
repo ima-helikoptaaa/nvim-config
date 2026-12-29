@@ -24,7 +24,7 @@ return {
 
 		require("lualine").setup({
 			options = {
-				theme = "catppuccin",
+				theme = "catppuccin-nvim", -- follows the active flavour (renamed upstream)
 				globalstatus = true,
 			},
 			sections = {

@@ -5,6 +5,7 @@ return {
 			and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
 		or "make",
 	event = "VeryLazy",
+	cond = not vim.g.work_machine, -- sends code to an LLM provider; check work policy first
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		"MunifTanjim/nui.nvim",
@@ -18,7 +19,8 @@ return {
 		-- model for multi-file reasoning. Inline FIM completion lives in minuet.lua.
 		--
 		-- ►► FILL IN THE ENDPOINT + MODEL ID AS SERVED ◄◄
-		provider = "deepseek_selfhosted",
+		-- Self-hosted endpoint below is still a placeholder; switch back once it is filled in.
+	provider = "claude",
 		providers = {
 			deepseek_selfhosted = {
 				__inherited_from = "openai",
@@ -35,7 +37,7 @@ return {
 			-- Switch by setting provider = "claude" above.
 			claude = {
 				endpoint = "https://api.anthropic.com",
-				model = "claude-opus-4-8",
+				model = "claude-opus-5-6",
 				auth_type = "max",
 				extra_request_body = {
 					temperature = 0.75,

@@ -22,6 +22,9 @@ require("lazy").setup("plugins")
 vim.api.nvim_create_autocmd("VimEnter", {
 	once = true,
 	callback = function()
+		if vim.g.work_machine then
+			return
+		end
 		vim.schedule(function()
 			if vim.v.servername == "" then
 				vim.fn.serverstart()

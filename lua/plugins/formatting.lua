@@ -4,7 +4,7 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     keys = {
       {
-        "<leader>gf",
+        "<leader>lf",
         function()
           require("conform").format({ async = true, lsp_format = "fallback" })
         end,
@@ -25,7 +25,7 @@ return {
         html = { "prettier" },
         css = { "prettier" },
         markdown = { "prettier" },
-        python = { "isort", "black" },
+        python = { "ruff_organize_imports", "ruff_format" },
         sh = { "shfmt" },
         go = { "goimports" },
         c = { "clang-format" },
@@ -53,10 +53,10 @@ return {
     event = { "BufReadPost", "BufNewFile" },
     config = function()
       require("lint").linters_by_ft = {
-        javascript = { "eslint" },
-        typescript = { "eslint" },
-        javascriptreact = { "eslint" },
-        typescriptreact = { "eslint" },
+        javascript = { "eslint_d" },
+        typescript = { "eslint_d" },
+        javascriptreact = { "eslint_d" },
+        typescriptreact = { "eslint_d" },
         -- ruff LSP handles Python linting
       }
       local group = vim.api.nvim_create_augroup("NvimLint", { clear = true })

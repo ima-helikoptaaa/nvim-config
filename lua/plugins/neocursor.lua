@@ -4,6 +4,7 @@ return {
   "teocns/neocursor.nvim",
   commit = "f820c654b7c99c51f1700e956b9eedfb1d73a56b",
   event = "InsertEnter",
+  cond = not vim.g.work_machine, -- sends code to Cursor servers
   build = 'uv run --with "httpx[http2]" python -c "import httpx"',
   opts = {
     map_tab = false,
