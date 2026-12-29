@@ -3,7 +3,6 @@ return {
 	event = "VeryLazy",
 	dependencies = {
 		"MunifTanjim/nui.nvim",
-		"rcarriga/nvim-notify",
 	},
 	keys = {
 		{ "<leader>nl", "<cmd>Noice last<cr>", desc = "Noice Last Message" },
@@ -13,10 +12,10 @@ return {
 	},
 	opts = {
 		lsp = {
+			signature = { enabled = false },
 			override = {
 				["vim.lsp.util.convert_input_to_markdown_lines"] = true,
 				["vim.lsp.util.stylize_markdown"] = true,
-				["cmp.entry.get_documentation"] = true,
 			},
 		},
 		presets = {
@@ -27,11 +26,7 @@ return {
 		},
 		routes = {
 			{
-				filter = {
-					event = "msg_show",
-					kind = "",
-					find = "written",
-				},
+				filter = { event = "msg_show", kind = "", find = "written" },
 				opts = { skip = true },
 			},
 		},

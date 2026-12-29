@@ -6,7 +6,7 @@ return {
 	keys = {
 		{ "<Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
 		{ "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous Buffer" },
-		{ "<leader>x", "<cmd>bdelete<cr>", desc = "Delete Buffer" },
+		{ "<leader>bd", "<cmd>bdelete<cr>", desc = "Delete Buffer" },
 		{ "<leader>bp", "<cmd>BufferLinePick<cr>", desc = "Pick Buffer" },
 		{ "<leader>bx", "<cmd>BufferLinePickClose<cr>", desc = "Pick & Close Buffer" },
 		{ "<leader>bo", "<cmd>BufferLineCloseOthers<cr>", desc = "Close Other Buffers" },

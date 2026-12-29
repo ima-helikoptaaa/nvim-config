@@ -39,7 +39,7 @@ return {
 				if require("trouble").is_open() then
 					require("trouble").prev({ skip_groups = true, jump = true })
 				else
-					local ok, err = pcall(vim.cmd.cprev)
+					local ok, err = pcall(vim.cmd, "silent cprev")
 					if not ok then
 						vim.notify(tostring(err), vim.log.levels.ERROR)
 					end
@@ -53,7 +53,7 @@ return {
 				if require("trouble").is_open() then
 					require("trouble").next({ skip_groups = true, jump = true })
 				else
-					local ok, err = pcall(vim.cmd.cnext)
+					local ok, err = pcall(vim.cmd, "silent cnext")
 					if not ok then
 						vim.notify(tostring(err), vim.log.levels.ERROR)
 					end
@@ -62,5 +62,8 @@ return {
 			desc = "Next Trouble/Quickfix Item",
 		},
 	},
-	opts = {},
+	opts = {
+		auto_close = true,
+		use_diagnostic_signs = true,
+	},
 }

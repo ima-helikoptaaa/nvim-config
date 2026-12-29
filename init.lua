@@ -16,3 +16,39 @@ vim.opt.rtp:prepend(lazypath)
 
 require("vim-options")
 require("lazy").setup("plugins")
+
+-- Hermes assistant: register nvim server for external notifications
+-- Uses one file per PID to avoid read-modify-write races on concurrent exit
+vim.api.nvim_create_autocmd("VimEnter", {
+	once = true,
+	callback = function()
+		vim.schedule(function()
+			if vim.v.servername == "" then
+				vim.fn.serverstart()
+			end
+			local reg_dir = vim.fn.stdpath("cache") .. "/nvim_servers"
+			vim.fn.mkdir(reg_dir, "p")
+			local pid = vim.fn.getpid()
+			local entry = vim.fn.json_encode({
+				pid = pid,
+				addr = vim.v.servername,
+				cwd = vim.fn.getcwd(),
+				time = os.time(),
+			})
+			local f = io.open(reg_dir .. "/" .. pid .. ".json", "w")
+			if f then
+				f:write(entry)
+				f:close()
+			end
+		end)
+	end,
+})
+
+vim.api.nvim_create_autocmd("VimLeave", {
+	once = true,
+	callback = function()
+		local pid = vim.fn.getpid()
+		local file = vim.fn.stdpath("cache") .. "/nvim_servers/" .. pid .. ".json"
+		os.remove(file)
+	end,
+})

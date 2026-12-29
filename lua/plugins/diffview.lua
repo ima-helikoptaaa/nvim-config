@@ -3,11 +3,11 @@ return {
 	dependencies = { "nvim-lua/plenary.nvim" },
 	cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewFileHistory" },
 	keys = {
-		{ "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Open Diffview" },
-		{ "<leader>gc", "<cmd>DiffviewClose<cr>", desc = "Close Diffview" },
-		{ "<leader>gh", "<cmd>DiffviewFileHistory<cr>", desc = "File History" },
-		{ "<leader>gH", "<cmd>DiffviewFileHistory %<cr>", desc = "Current File History" },
-		{ "<leader>gf", "<cmd>DiffviewToggleFiles<cr>", desc = "Toggle Files Panel" },
+		{ "<leader>gdo", "<cmd>DiffviewOpen<cr>", desc = "Diffview: Open" },
+		{ "<leader>gdc", "<cmd>DiffviewClose<cr>", desc = "Diffview: Close" },
+		{ "<leader>gdh", "<cmd>DiffviewFileHistory<cr>", desc = "Diffview: File History" },
+		{ "<leader>gdH", "<cmd>DiffviewFileHistory %<cr>", desc = "Diffview: Current File History" },
+		{ "<leader>gdt", "<cmd>DiffviewToggleFiles<cr>", desc = "Diffview: Toggle Files Panel" },
 	},
 	opts = {
 		enhanced_diff_hl = true,
@@ -70,13 +70,16 @@ return {
 			view = {
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
 				{ "n", "<leader>e", "<cmd>DiffviewToggleFiles<cr>", { desc = "Toggle files panel" } },
+				{ "n", "<leader>gg", "<cmd>DiffviewClose<cr><cmd>Neogit<cr>", { desc = "Open Neogit" } },
 			},
 			file_panel = {
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
 				{ "n", "<leader>e", "<cmd>DiffviewToggleFiles<cr>", { desc = "Toggle files panel" } },
+				{ "n", "<leader>gg", "<cmd>DiffviewClose<cr><cmd>Neogit<cr>", { desc = "Open Neogit" } },
 			},
 			file_history_panel = {
 				{ "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close diffview" } },
+				{ "n", "<leader>gg", "<cmd>DiffviewClose<cr><cmd>Neogit<cr>", { desc = "Open Neogit" } },
 			},
 		},
 		hooks = {

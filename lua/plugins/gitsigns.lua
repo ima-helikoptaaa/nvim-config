@@ -32,31 +32,34 @@ return {
 				return "<Ignore>"
 			end, { expr = true, desc = "Previous hunk" })
 
-			-- Actions
-			map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage hunk" })
-			map("n", "<leader>hr", gs.reset_hunk, { desc = "Reset hunk" })
-			map("v", "<leader>hs", function()
+			-- Actions (hunks live under <leader>gh — they are git operations)
+			map("n", "<leader>ghs", gs.stage_hunk, { desc = "Stage hunk" })
+			map("n", "<leader>ghr", gs.reset_hunk, { desc = "Reset hunk" })
+			map("v", "<leader>ghs", function()
 				gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, { desc = "Stage hunk" })
-			map("v", "<leader>hr", function()
+			map("v", "<leader>ghr", function()
 				gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, { desc = "Reset hunk" })
-			map("n", "<leader>hS", gs.stage_buffer, { desc = "Stage buffer" })
-			map("n", "<leader>hu", gs.undo_stage_hunk, { desc = "Undo stage hunk" })
-			map("n", "<leader>hR", gs.reset_buffer, { desc = "Reset buffer" })
-			map("n", "<leader>hp", gs.preview_hunk, { desc = "Preview hunk" })
-			map("n", "<leader>hb", function()
+			map("n", "<leader>ghS", gs.stage_buffer, { desc = "Stage buffer" })
+			map("n", "<leader>ghu", gs.reset_buffer_index, { desc = "Unstage buffer" })
+			map("n", "<leader>ghR", gs.reset_buffer, { desc = "Reset buffer" })
+			map("n", "<leader>ghp", gs.preview_hunk, { desc = "Preview hunk" })
+			map("n", "<leader>ghb", function()
 				gs.blame_line({ full = true })
 			end, { desc = "Blame line" })
 			map("n", "<leader>tb", gs.toggle_current_line_blame, { desc = "Toggle line blame" })
-			map("n", "<leader>hd", gs.diffthis, { desc = "Diff this" })
-			map("n", "<leader>hD", function()
-				gs.diffthis("~")
-			end, { desc = "Diff this ~" })
 			map("n", "<leader>td", gs.toggle_deleted, { desc = "Toggle deleted" })
 
 			-- Text object
 			map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "Select hunk" })
+
+			-- Exit diff mode if accidentally entered
+			map("n", "<leader>ghx", "<cmd>diffoff<cr>", { desc = "Exit diff mode" })
 		end,
+		-- Prevent automatic diff mode issues
+		diff_opts = {
+			internal = true,
+		},
 	},
 }
